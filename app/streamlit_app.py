@@ -1,0 +1,78 @@
+import json
+from pathlib import Path
+import joblib
+import numpy as np
+import pandas as pd
+import streamlit as st
+
+
+st.set_page_config(page_title="Explainable IDS — UNSW-NB15", layout="wide")
+st.title("Explainable Intrusion Detection System (UNSW-NB15)")
+
+summary_path = Path("artifacts/results/baseline_and_xai_summary.json")
+detail_path = Path("artifacts/results/detailed_baseline_eval.joblib")
+shap_path = Path("artifacts/results/shap_logistic_regression.joblib")
+x_test_path = Path("data/processed/X_test.npy")
+y_test_path = Path("data/processed/y_test.npy")
+fnames_path = Path("data/processed/feature_names.joblib")
+lr_model_path = Path("artifacts/models/logistic_regression.joblib")
+
+if not summary_path.exists() or not detail_path.exists():
+    st.error("Required result files are missing in artifacts/results/.")
+    st.stop()
+
+summary = json.loads(summary_path.read_text(encoding="utf-8"))
+detail = joblib.load(detail_path)
+
+st.subheader("1. Baseline Model Comparison")
+metrics_df = pd.DataFrame(summary["baseline_metrics"]).T
+metrics_df["fpr"] = [
+    detail["logistic_regression"]["false_positive_rate"],
+    detail["extra_trees"]["false_positive_rate"],
+]
+st.dataframe(metrics_df.style.format("{:.4f}"), width="stretch")
+
+col1, col2 = st.columns(2)
+with col1:
+    st.subheader("2. Top SHAP Features (Logistic Regression)")
+    st.dataframe(pd.DataFrame(summary["top_shap_features"]), width="stretch")
+
+with col2:
+    st.subheader("3. Top Feature Importances (Extra Trees)")
+    st.dataframe(pd.DataFrame(summary["top_et_features"]), width="stretch")
+
+st.subheader("4. Extra Trees Per-Category Detection")
+st.dataframe(detail["extra_trees"]["per_category"], width="stretch")
+
+if shap_path.exists() and x_test_path.exists() and y_test_path.exists() and fnames_path.exists() and lr_model_path.exists():
+    st.subheader("5. Local SHAP Sample Inspector (Logistic Regression)")
+    shap_data = joblib.load(shap_path)
+    X_test = np.load(x_test_path)
+    y_test = np.load(y_test_path)
+    fnames = joblib.load(fnames_path)
+    lr_model = joblib.load(lr_model_path)
+
+    sample_indices = shap_data["sample_indices"].tolist()
+    default_idx = 11450 if 11450 in sample_indices else sample_indices[0]
+    selected_idx = st.selectbox("Select SHAP-evaluated test index:", options=sample_indices, index=sample_indices.index(default_idx))
+    pos = sample_indices.index(selected_idx)
+
+    prob_attack = float(lr_model.predict_proba(X_test[[selected_idx]])[0, 1])
+    pred_label = int(prob_attack >= 0.5)
+    true_label = int(y_test[selected_idx])
+
+    m1, m2, m3 = st.columns(3)
+    m1.metric("True Label", f"{true_label} ({'Attack' if true_label == 1 else 'Normal'})")
+    m2.metric("Predicted Label", f"{pred_label} ({'Attack' if pred_label == 1 else 'Normal'})")
+    m3.metric("Attack Probability", f"{prob_attack:.4f}")
+
+    local_df = pd.DataFrame(
+        {
+            "feature": fnames,
+            "scaled_x": X_test[selected_idx],
+            "shap_val": shap_data["shap_values"][pos],
+        }
+    )
+    local_df["abs_shap"] = local_df["shap_val"].abs()
+    local_df = local_df.sort_values("abs_shap", ascending=False).head(10)[["feature", "scaled_x", "shap_val"]]
+    st.dataframe(local_df, width="stretch")

@@ -11,3 +11,23 @@ This project is a research-oriented prototype for network intrusion detection an
 
 ## Out of Scope for This Prototype
 Live Snort integration, packet capture, CNN + LSTM hybrid architectures, multiple large datasets, or production deployment.
+## Prototype Results & Explainability (UNSW-NB15)
+
+| Model | Accuracy | Precision | Recall | F1 | ROC-AUC | FPR |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| Logistic Regression | 0.8100 | 0.7536 | 0.9729 | 0.8494 | 0.9558 | — |
+| Extra Trees | 0.8618 | 0.8075 | 0.9836 | 0.8869 | 0.9731 | 0.2874 |
+
+### Top SHAP Features (Logistic Regression)
+- num__dttl (mean |SHAP|: 11.8824)
+- num__swin (mean |SHAP|: 6.5475)
+- num__dload (mean |SHAP|: 4.7371)
+- num__dwin (mean |SHAP|: 4.5755)
+- cat__proto_tcp (mean |SHAP|: 2.6330)
+
+### Top Features (Extra Trees)
+- num__sttl (importance: 0.1550)
+- num__dttl (importance: 0.1033)
+- num__ct_state_ttl (importance: 0.0778)
+- cat__state_INT (importance: 0.0531)
+- cat__state_CON (importance: 0.0467)
