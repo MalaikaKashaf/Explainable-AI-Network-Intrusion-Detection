@@ -1,0 +1,19 @@
+project:
+  name: "Explainable_IDS"
+  title: "An Explainable Machine Learning Framework for Network Intrusion Detection and Unseen Attack Analysis"
+  seed: 42
+
+paths:
+  raw_data_dir: "data/raw"
+  processed_data_dir: "data/processed"
+  models_dir: "artifacts/models"
+  results_dir: "artifacts/results"
+  figures_dir: "reports/figures"
+  report_path: "reports/research_report.md"
+
+dataset:
+  train_file: "data/raw/UNSW_NB15_training-set.csv"
+  test_file: "data/raw/UNSW_NB15_testing-set.csv"
+  exclude_cols: ["id", "label", "attack_cat"]
+  label_col: "label"
+  attack_cat_col: "attack_cat"
