@@ -114,3 +114,14 @@ with c2:
         st.caption("Extra Trees — Top Feature Importances")
         st.bar_chart(et_df.set_index(et_df.columns[0])[et_df.columns[1]], width="stretch")
 
+baseline_detail_path = Path("artifacts/results/detailed_baseline_eval.joblib")
+if baseline_detail_path.exists():
+    st.subheader("8. Extra Trees Per-Category Detection & FPR Analysis")
+    et_detail = joblib.load(baseline_detail_path)
+    st.caption(f"Extra Trees False Positive Rate (FPR): {et_detail['false_positive_rate']:.4f}")
+    cat_df = et_detail["per_category"].copy()
+    st.dataframe(
+        cat_df.style.format({"true_label_mean": "{:.1f}", "rate": "{:.4f}"}),
+        width="stretch",
+    )
+
