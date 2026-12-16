@@ -142,3 +142,57 @@ st.dataframe(
     ],
     width="stretch",
 )
+
+
+# /* SOC_CYBER_CONSOLE_THEME */
+st.markdown(
+    """
+    <style>
+    .stApp {
+        background: radial-gradient(circle at top right, #0d2230 0%, #070b12 55%, #05070c 100%);
+        color: #e6f1ff;
+    }
+    [data-testid="stHeader"] {
+        background: rgba(7, 11, 18, 0.75);
+        backdrop-filter: blur(8px);
+    }
+    h1, h2, h3, .stSubheader {
+        color: #38f2ff !important;
+        letter-spacing: 0.03em;
+        font-family: "Segoe UI", Consolas, monospace;
+    }
+    [data-testid="stMetricValue"] {
+        color: #2ee59d !important;
+        font-family: Consolas, monospace;
+    }
+    [data-testid="stDataFrame"] {
+        border: 1px solid rgba(56, 242, 255, 0.25);
+        border-radius: 10px;
+        overflow: hidden;
+    }
+    .soc-banner {
+        padding: 14px 18px;
+        border-radius: 10px;
+        border: 1px solid rgba(56, 242, 255, 0.35);
+        background: linear-gradient(90deg, rgba(14, 34, 48, 0.92), rgba(10, 20, 32, 0.85));
+        margin-bottom: 16px;
+        font-family: Consolas, monospace;
+    }
+    .soc-banner-title {
+        color: #38f2ff;
+        font-size: 1.05rem;
+        font-weight: 700;
+        margin-bottom: 4px;
+    }
+    .soc-banner-sub {
+        color: #9fb3c8;
+        font-size: 0.85rem;
+    }
+    </style>
+    <div class="soc-banner">
+        <div class="soc-banner-title">[ EXPLAINABLE_IDS // THREAT TELEMETRY &amp; XAI CONSOLE ]</div>
+        <div class="soc-banner-sub">STATUS: ONLINE &nbsp;|&nbsp; MODELS: EXTRA TREES &amp; TABULARMLP &nbsp;|&nbsp; EXPLAINABILITY: SHAP</div>
+    </div>
+    """,
+    unsafe_allow_html=True,
+)
