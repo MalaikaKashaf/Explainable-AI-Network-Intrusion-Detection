@@ -117,11 +117,16 @@ with c2:
 baseline_detail_path = Path("artifacts/results/detailed_baseline_eval.joblib")
 if baseline_detail_path.exists():
     st.subheader("8. Extra Trees Per-Category Detection & FPR Analysis")
-    et_detail = joblib.load(baseline_detail_path)
-    st.caption(f"Extra Trees False Positive Rate (FPR): {et_detail['false_positive_rate']:.4f}")
-    cat_df = et_detail["per_category"].copy()
-    st.dataframe(
-        cat_df.style.format({"true_label_mean": "{:.1f}", "rate": "{:.4f}"}),
-        width="stretch",
-    )
+    raw_detail = joblib.load(baseline_detail_path)
+    et_detail = raw_detail.get("extra_trees", raw_detail) if isinstance(raw_detail, dict) else {}
+    if isinstance(et_detail, dict) and "false_positive_rate" in et_detail:
+        st.caption(f"Extra Trees False Positive Rate (FPR): {et_detail['false_positive_rate']:.4f}")
+    cat_df = et_detail.get("per_category") if isinstance(et_detail, dict) else None
+    if cat_df is not None and len(cat_df) > 0:
+        st.dataframe(
+            cat_df.copy().style.format({"true_label_mean": "{:.1f}", "rate": "{:.4f}"}),
+            width="stretch",
+        )
+    else:
+        st.info("Per-category breakdown not found inside detailed_baseline_eval.joblib.")
 
