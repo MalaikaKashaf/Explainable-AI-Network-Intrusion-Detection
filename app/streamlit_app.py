@@ -76,3 +76,28 @@ if shap_path.exists() and x_test_path.exists() and y_test_path.exists() and fnam
     local_df["abs_shap"] = local_df["shap_val"].abs()
     local_df = local_df.sort_values("abs_shap", ascending=False).head(10)[["feature", "scaled_x", "shap_val"]]
     st.dataframe(local_df, width="stretch")
+
+mlp_eval_path = Path("artifacts/results/pytorch_mlp_eval.json")
+if mlp_eval_path.exists():
+    st.subheader("6. PyTorch TabularMLP Evaluation (Threshold 0.50 vs 0.70)")
+    mlp_data = json.loads(mlp_eval_path.read_text(encoding="utf-8"))
+    mlp_df = pd.DataFrame(
+        {
+            "Threshold 0.50": mlp_data["threshold_0_5"],
+            "Threshold 0.70": mlp_data["threshold_0_7"],
+        }
+    ).T[["accuracy", "precision", "recall", "f1", "roc_auc", "fpr", "fp", "fn", "tp", "tn"]]
+    st.dataframe(
+        mlp_df.style.format(
+            {
+                "accuracy": "{:.4f}",
+                "precision": "{:.4f}",
+                "recall": "{:.4f}",
+                "f1": "{:.4f}",
+                "roc_auc": "{:.4f}",
+                "fpr": "{:.4f}",
+            }
+        ),
+        width="stretch",
+    )
+
