@@ -196,3 +196,12 @@ st.markdown(
     """,
     unsafe_allow_html=True,
 )
+
+
+# /* SOC_KPI_ROW */
+st.markdown("### [ TELEMETRY SNAPSHOT // FUZZERS & THRESHOLD ]")
+c1, c2, c3, c4 = st.columns(4)
+c1.metric("ET Fuzzers @ 0.50", "88.68%", "FPR 0.2874")
+c2.metric("ET Fuzzers @ 0.42", "94.72%", "+6.04% recall | FPR 0.3410")
+c3.metric("MLP Fuzzers @ 0.50", "81.82%", "1,102/6,062 FN")
+c4.metric("Missed Median Prob", "0.4250", "rate, ct_state_ttl, dttl")
