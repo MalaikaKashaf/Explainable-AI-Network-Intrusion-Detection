@@ -31,3 +31,4 @@ Live Snort integration, packet capture, CNN + LSTM hybrid architectures, multipl
 - num__ct_state_ttl (importance: 0.0778)
 - cat__state_INT (importance: 0.0531)
 - cat__state_CON (importance: 0.0467)
+- **Per-Category & FPR Breakdown:** Extra Trees FPR = 0.2874 (10,633 / 37,000 Normal false positives) and per-category recall (Fuzzers lowest at 0.8868 vs 0.992-1.000 across other attack classes) in Section 8 of app/streamlit_app.py.
