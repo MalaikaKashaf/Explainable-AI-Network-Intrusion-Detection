@@ -130,3 +130,15 @@ if baseline_detail_path.exists():
     else:
         st.info("Per-category breakdown not found inside detailed_baseline_eval.joblib.")
 
+
+st.subheader("9. Fuzzers & Threshold Trade-Off Summary")
+st.caption("Extra Trees missed Fuzzers show lower num__rate and num__ct_state_ttl with higher num__dttl (median prob 0.4250).")
+st.dataframe(
+    [
+        {"Model": "Extra Trees", "Threshold": 0.50, "Fuzzers Recall": 0.8868, "Overall FPR": 0.2874},
+        {"Model": "Extra Trees", "Threshold": 0.42, "Fuzzers Recall": 0.9472, "Overall FPR": 0.3410},
+        {"Model": "TabularMLP", "Threshold": 0.50, "Fuzzers Recall": 0.8182, "Overall FPR": None},
+        {"Model": "TabularMLP", "Threshold": 0.70, "Fuzzers Recall": 0.5660, "Overall FPR": None},
+    ],
+    width="stretch",
+)
