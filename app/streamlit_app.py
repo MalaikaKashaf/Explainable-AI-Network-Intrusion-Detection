@@ -101,3 +101,16 @@ if mlp_eval_path.exists():
         width="stretch",
     )
 
+st.subheader("7. Top Features Visual Comparison (SHAP vs. Extra Trees)")
+c1, c2 = st.columns(2)
+with c1:
+    shap_df = pd.DataFrame(summary["top_shap_features"])
+    if not shap_df.empty:
+        st.caption("Logistic Regression — Top SHAP Features")
+        st.bar_chart(shap_df.set_index(shap_df.columns[0])[shap_df.columns[1]], width="stretch")
+with c2:
+    et_df = pd.DataFrame(summary["top_et_features"])
+    if not et_df.empty:
+        st.caption("Extra Trees — Top Feature Importances")
+        st.bar_chart(et_df.set_index(et_df.columns[0])[et_df.columns[1]], width="stretch")
+
