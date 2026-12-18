@@ -219,6 +219,32 @@ def render_soc_hbar(labels, values, title, x_label, color="#22D3EE"):
 
 
 st.set_page_config(page_title="Explainable IDS — UNSW-NB15", layout="wide")
+
+# /* SIMPLE_PROJECT_GUIDE_BANNER */
+st.info(
+    "**What This Project Does (In Simple Words):** "
+    "This dashboard analyzes network traffic records from the **UNSW-NB15** dataset to tell **Normal** traffic apart from **Attack** traffic "
+    "(such as *Fuzzers*). **Attack Score** shows how suspicious a record looks (0 to 1), **Alert Threshold** sets how strict the alarm is "
+    "(lower threshold catches more attacks but may raise more false alarms), and **SHAP** shows which network features influenced the decision."
+)
+
+
+# /* THRESHOLD_SAMPLE_HELPER */
+with st.expander("How to Read Attack Score & Alert Threshold (Simple Guide)", expanded=False):
+    st.markdown(
+        """
+        - **Attack Score (0.00 to 1.00):** Model's confidence that a network traffic record is suspicious.
+          - Near **0.00** → looks like **Normal** traffic.
+          - Near **1.00** → looks like an **Attack**.
+        - **Alert Threshold:** The cutoff line for raising an alarm.
+          - **If Score ≥ Threshold** → flagged as **Attack Alert**.
+          - **If Score < Threshold** → treated as **Normal**.
+        - **Trade-off Example:**
+          - **Lower Threshold (e.g., 0.30):** Catches more attacks (**higher Recall**), but may flag some normal traffic (**more False Alarms**).
+          - **Higher Threshold (e.g., 0.70):** Fewer false alarms (**higher Precision**), but may miss subtle attacks like *Fuzzers*.
+        """
+    )
+
 st.title("Explainable Intrusion Detection System (UNSW-NB15)")
 
 summary_path = Path("artifacts/results/baseline_and_xai_summary.json")
