@@ -5,6 +5,218 @@ import numpy as np
 import pandas as pd
 import streamlit as st
 
+# /* ENTERPRISE_SOC_UI_SYSTEM */
+import html as _html
+import pandas as _pd
+
+try:
+    import plotly.graph_objects as _go
+    _HAS_PLOTLY = True
+except Exception:
+    _HAS_PLOTLY = False
+
+st.markdown(
+    """
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        html, body, [class*="css"] {
+            font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+        .stApp {
+            background-color: #080F1C;
+            color: #E5EAF2;
+        }
+        [data-testid="stHeader"] {
+            background-color: rgba(8, 15, 28, 0.85);
+            border-bottom: 1px solid rgba(34, 211, 238, 0.14);
+        }
+        [data-testid="stSidebar"] {
+            background-color: #101B2D;
+            border-right: 1px solid rgba(148, 163, 184, 0.14);
+        }
+        .soc-hero {
+            background: linear-gradient(135deg, #101B2D 0%, #142238 100%);
+            border: 1px solid rgba(34, 211, 238, 0.25);
+            border-radius: 12px;
+            padding: 20px 24px;
+            margin-bottom: 20px;
+        }
+        .soc-badge {
+            display: inline-block;
+            font-size: 0.72rem;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: #22D3EE;
+            background: rgba(34, 211, 238, 0.10);
+            border: 1px solid rgba(34, 211, 238, 0.28);
+            border-radius: 999px;
+            padding: 4px 10px;
+            margin-bottom: 10px;
+        }
+        .soc-title {
+            font-size: 1.55rem;
+            font-weight: 700;
+            color: #E5EAF2;
+            margin: 0 0 6px 0;
+            line-height: 1.25;
+        }
+        .soc-subtitle {
+            font-size: 0.92rem;
+            color: #94A3B8;
+            margin: 0;
+        }
+        .soc-sec-header {
+            margin-top: 28px;
+            margin-bottom: 12px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+        }
+        .soc-sec-title {
+            font-size: 1.15rem;
+            font-weight: 600;
+            color: #E5EAF2;
+            margin: 0;
+        }
+        .soc-sec-sub {
+            font-size: 0.84rem;
+            color: #94A3B8;
+            margin: 2px 0 0 0;
+        }
+        [data-testid="metric-container"] {
+            background-color: #142238;
+            border: 1px solid rgba(148, 163, 184, 0.16);
+            border-radius: 10px;
+            padding: 14px 16px;
+        }
+        [data-testid="stMetricLabel"] {
+            color: #94A3B8 !important;
+            font-size: 0.78rem !important;
+            font-weight: 500 !important;
+        }
+        [data-testid="stMetricValue"] {
+            color: #E5EAF2 !important;
+            font-size: 1.35rem !important;
+            font-weight: 700 !important;
+        }
+        .soc-table-wrap {
+            background-color: #101B2D;
+            border: 1px solid rgba(148, 163, 184, 0.16);
+            border-radius: 12px;
+            padding: 6px;
+            margin-top: 8px;
+            margin-bottom: 18px;
+            overflow-x: auto;
+        }
+        table.soc-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.86rem;
+            color: #E5EAF2;
+        }
+        table.soc-table thead th {
+            background-color: #142238;
+            color: #22D3EE;
+            font-weight: 600;
+            text-align: left;
+            padding: 11px 14px;
+            border-bottom: 1px solid rgba(34, 211, 238, 0.25);
+            white-space: nowrap;
+        }
+        table.soc-table tbody td {
+            padding: 10px 14px;
+            border-bottom: 1px solid rgba(148, 163, 184, 0.10);
+            vertical-align: middle;
+        }
+        table.soc-table tbody tr:nth-child(even) {
+            background-color: rgba(20, 34, 56, 0.45);
+        }
+        table.soc-table tbody tr:hover {
+            background-color: rgba(59, 130, 246, 0.14);
+        }
+        table.soc-table td.num-col, table.soc-table th.num-col {
+            text-align: right;
+            font-variant-numeric: tabular-nums;
+        }
+    </style>
+    <div class="soc-hero">
+        <div class="soc-badge">SOC Threat Intelligence &bull; Explainable AI</div>
+        <h1 class="soc-title">Explainable Network Intrusion Detection Console</h1>
+        <p class="soc-subtitle">UNSW-NB15 Intrusion Analytics &bull; Baseline &amp; Neural Classifiers &bull; SHAP Attribution &amp; Threshold Sensitivity</p>
+    </div>
+    """,
+    unsafe_allow_html=True,
+)
+
+def render_soc_table(df_or_rows, max_rows=25, **kwargs):
+    if hasattr(df_or_rows, "data"):
+        df_or_rows = df_or_rows.data
+    if isinstance(df_or_rows, _pd.DataFrame):
+        df = df_or_rows.head(max_rows).copy()
+    else:
+        df = _pd.DataFrame(df_or_rows).head(max_rows).copy()
+    if df.empty:
+        st.info("No tabular records available.")
+        return
+    headers = []
+    numeric_cols = set()
+    for col in df.columns:
+        is_num = _pd.api.types.is_numeric_dtype(df[col])
+        if is_num:
+            numeric_cols.add(col)
+        cls = ' class="num-col"' if is_num else ""
+        headers.append(f"<th{cls}>{_html.escape(str(col))}</th>")
+    body_rows = []
+    for _, row in df.iterrows():
+        cells = []
+        for col in df.columns:
+            val = row[col]
+            if _pd.isna(val):
+                disp = "&mdash;"
+            elif isinstance(val, float):
+                disp = f"{val:.4f}"
+            else:
+                _html.escape(str(val))
+                disp = _html.escape(str(val))
+            cls = ' class="num-col"' if col in numeric_cols else ""
+            cells.append(f"<td{cls}>{disp}</td>")
+        body_rows.append("<tr>" + "".join(cells) + "</tr>")
+    table_html = (
+        '<div class="soc-table-wrap"><table class="soc-table">'
+        "<thead><tr>" + "".join(headers) + "</tr></thead>"
+        "<tbody>" + "".join(body_rows) + "</tbody>"
+        "</table></div>"
+    )
+    st.markdown(table_html, unsafe_allow_html=True)
+
+def render_soc_hbar(labels, values, title, x_label, color="#22D3EE"):
+    if not _HAS_PLOTLY or len(labels) == 0:
+        return False
+    fig = _go.Figure(
+        _go.Bar(
+            x=list(values)[::-1],
+            y=[str(x) for x in labels][::-1],
+            orientation="h",
+            marker=dict(color=color, line=dict(width=0)),
+            hovertemplate="%{y}: %{x:.4f}<extra></extra>",
+        )
+    )
+    fig.update_layout(
+        title=dict(text=title, font=dict(color="#E5EAF2", size=14, family="Inter, sans-serif")),
+        paper_bgcolor="#101B2D",
+        plot_bgcolor="#101B2D",
+        font=dict(color="#94A3B8", family="Inter, sans-serif", size=12),
+        xaxis=dict(title=x_label, gridcolor="rgba(148,163,184,0.12)", zerolinecolor="rgba(148,163,184,0.2)"),
+        yaxis=dict(gridcolor="rgba(148,163,184,0.06)"),
+        margin=dict(l=16, r=16, t=42, b=36),
+        height=340,
+    )
+    st.plotly_chart(fig, use_container_width=True)
+    return True
+
+
 
 st.set_page_config(page_title="Explainable IDS — UNSW-NB15", layout="wide")
 st.title("Explainable Intrusion Detection System (UNSW-NB15)")
@@ -30,19 +242,19 @@ metrics_df["fpr"] = [
     detail["logistic_regression"]["false_positive_rate"],
     detail["extra_trees"]["false_positive_rate"],
 ]
-st.dataframe(metrics_df.style.format("{:.4f}"), width="stretch")
+render_soc_table(metrics_df.style.format("{:.4f}"), width="stretch")
 
 col1, col2 = st.columns(2)
 with col1:
     st.subheader("2. Top SHAP Features (Logistic Regression)")
-    st.dataframe(pd.DataFrame(summary["top_shap_features"]), width="stretch")
+    render_soc_table(pd.DataFrame(summary["top_shap_features"]), width="stretch")
 
 with col2:
     st.subheader("3. Top Feature Importances (Extra Trees)")
-    st.dataframe(pd.DataFrame(summary["top_et_features"]), width="stretch")
+    render_soc_table(pd.DataFrame(summary["top_et_features"]), width="stretch")
 
 st.subheader("4. Extra Trees Per-Category Detection")
-st.dataframe(detail["extra_trees"]["per_category"], width="stretch")
+render_soc_table(detail["extra_trees"]["per_category"], width="stretch")
 
 if shap_path.exists() and x_test_path.exists() and y_test_path.exists() and fnames_path.exists() and lr_model_path.exists():
     st.subheader("5. Local SHAP Sample Inspector (Logistic Regression)")
@@ -75,7 +287,7 @@ if shap_path.exists() and x_test_path.exists() and y_test_path.exists() and fnam
     )
     local_df["abs_shap"] = local_df["shap_val"].abs()
     local_df = local_df.sort_values("abs_shap", ascending=False).head(10)[["feature", "scaled_x", "shap_val"]]
-    st.dataframe(local_df, width="stretch")
+    render_soc_table(local_df, width="stretch")
 
 mlp_eval_path = Path("artifacts/results/pytorch_mlp_eval.json")
 if mlp_eval_path.exists():
@@ -87,7 +299,7 @@ if mlp_eval_path.exists():
             "Threshold 0.70": mlp_data["threshold_0_7"],
         }
     ).T[["accuracy", "precision", "recall", "f1", "roc_auc", "fpr", "fp", "fn", "tp", "tn"]]
-    st.dataframe(
+    render_soc_table(
         mlp_df.style.format(
             {
                 "accuracy": "{:.4f}",
@@ -123,7 +335,7 @@ if baseline_detail_path.exists():
         st.caption(f"Extra Trees False Positive Rate (FPR): {et_detail['false_positive_rate']:.4f}")
     cat_df = et_detail.get("per_category") if isinstance(et_detail, dict) else None
     if cat_df is not None and len(cat_df) > 0:
-        st.dataframe(
+        render_soc_table(
             cat_df.copy().style.format({"true_label_mean": "{:.1f}", "rate": "{:.4f}"}),
             width="stretch",
         )
@@ -133,7 +345,7 @@ if baseline_detail_path.exists():
 
 st.subheader("9. Fuzzers & Threshold Trade-Off Summary")
 st.caption("Extra Trees missed Fuzzers show lower num__rate and num__ct_state_ttl with higher num__dttl (median prob 0.4250).")
-st.dataframe(
+render_soc_table(
     [
         {"Model": "Extra Trees", "Threshold": 0.50, "Fuzzers Recall": 0.8868, "Overall FPR": 0.2874},
         {"Model": "Extra Trees", "Threshold": 0.42, "Fuzzers Recall": 0.9472, "Overall FPR": 0.3410},
