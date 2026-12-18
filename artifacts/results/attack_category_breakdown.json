@@ -1,0 +1,86 @@
+{
+  "dataset": "UNSW_NB15_testing-set.csv",
+  "total_test_samples": 82332,
+  "categories": [
+    {
+      "category": "Normal",
+      "samples": 37000,
+      "share_pct": 44.94,
+      "is_rare_or_holdout_candidate": false,
+      "isolation_forest_flag_rate": 0.0606,
+      "mean_anomaly_score": -0.0923
+    },
+    {
+      "category": "Generic",
+      "samples": 18871,
+      "share_pct": 22.92,
+      "is_rare_or_holdout_candidate": false,
+      "isolation_forest_flag_rate": 0.6027,
+      "mean_anomaly_score": 0.0336
+    },
+    {
+      "category": "Exploits",
+      "samples": 11132,
+      "share_pct": 13.52,
+      "is_rare_or_holdout_candidate": false,
+      "isolation_forest_flag_rate": 0.0456,
+      "mean_anomaly_score": -0.0642
+    },
+    {
+      "category": "Fuzzers",
+      "samples": 6062,
+      "share_pct": 7.36,
+      "is_rare_or_holdout_candidate": false,
+      "isolation_forest_flag_rate": 0.066,
+      "mean_anomaly_score": -0.0761
+    },
+    {
+      "category": "DoS",
+      "samples": 4089,
+      "share_pct": 4.97,
+      "is_rare_or_holdout_candidate": false,
+      "isolation_forest_flag_rate": 0.0523,
+      "mean_anomaly_score": -0.0495
+    },
+    {
+      "category": "Reconnaissance",
+      "samples": 3496,
+      "share_pct": 4.25,
+      "is_rare_or_holdout_candidate": false,
+      "isolation_forest_flag_rate": 0.008,
+      "mean_anomaly_score": -0.0881
+    },
+    {
+      "category": "Analysis",
+      "samples": 677,
+      "share_pct": 0.82,
+      "is_rare_or_holdout_candidate": true,
+      "isolation_forest_flag_rate": 0.0295,
+      "mean_anomaly_score": -0.0446
+    },
+    {
+      "category": "Backdoor",
+      "samples": 583,
+      "share_pct": 0.71,
+      "is_rare_or_holdout_candidate": true,
+      "isolation_forest_flag_rate": 0.048,
+      "mean_anomaly_score": -0.0418
+    },
+    {
+      "category": "Shellcode",
+      "samples": 378,
+      "share_pct": 0.46,
+      "is_rare_or_holdout_candidate": true,
+      "isolation_forest_flag_rate": 0.0,
+      "mean_anomaly_score": -0.0946
+    },
+    {
+      "category": "Worms",
+      "samples": 44,
+      "share_pct": 0.05,
+      "is_rare_or_holdout_candidate": true,
+      "isolation_forest_flag_rate": 0.1136,
+      "mean_anomaly_score": -0.0591
+    }
+  ]
+}

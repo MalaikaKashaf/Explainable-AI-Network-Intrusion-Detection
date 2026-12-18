@@ -1,0 +1,146 @@
+{
+  "logistic_regression": [
+    {
+      "category": "Analysis",
+      "samples": 677,
+      "caught_tp": 619,
+      "missed_fn": 58,
+      "detection_rate_pct": 91.43
+    },
+    {
+      "category": "Backdoor",
+      "samples": 583,
+      "caught_tp": 576,
+      "missed_fn": 7,
+      "detection_rate_pct": 98.8
+    },
+    {
+      "category": "DoS",
+      "samples": 4089,
+      "caught_tp": 3998,
+      "missed_fn": 91,
+      "detection_rate_pct": 97.77
+    },
+    {
+      "category": "Exploits",
+      "samples": 11132,
+      "caught_tp": 10496,
+      "missed_fn": 636,
+      "detection_rate_pct": 94.29
+    },
+    {
+      "category": "Fuzzers",
+      "samples": 6062,
+      "caught_tp": 5664,
+      "missed_fn": 398,
+      "detection_rate_pct": 93.43
+    },
+    {
+      "category": "Generic",
+      "samples": 18871,
+      "caught_tp": 18854,
+      "missed_fn": 17,
+      "detection_rate_pct": 99.91
+    },
+    {
+      "category": "Normal",
+      "samples": 37000,
+      "true_negatives": 22582,
+      "false_positives": 14418,
+      "false_alarm_rate_pct": 38.97
+    },
+    {
+      "category": "Reconnaissance",
+      "samples": 3496,
+      "caught_tp": 3482,
+      "missed_fn": 14,
+      "detection_rate_pct": 99.6
+    },
+    {
+      "category": "Shellcode",
+      "samples": 378,
+      "caught_tp": 373,
+      "missed_fn": 5,
+      "detection_rate_pct": 98.68
+    },
+    {
+      "category": "Worms",
+      "samples": 44,
+      "caught_tp": 43,
+      "missed_fn": 1,
+      "detection_rate_pct": 97.73
+    }
+  ],
+  "extra_trees": [
+    {
+      "category": "Analysis",
+      "samples": 677,
+      "caught_tp": 676,
+      "missed_fn": 1,
+      "detection_rate_pct": 99.85
+    },
+    {
+      "category": "Backdoor",
+      "samples": 583,
+      "caught_tp": 583,
+      "missed_fn": 0,
+      "detection_rate_pct": 100.0
+    },
+    {
+      "category": "DoS",
+      "samples": 4089,
+      "caught_tp": 4086,
+      "missed_fn": 3,
+      "detection_rate_pct": 99.93
+    },
+    {
+      "category": "Exploits",
+      "samples": 11132,
+      "caught_tp": 11083,
+      "missed_fn": 49,
+      "detection_rate_pct": 99.56
+    },
+    {
+      "category": "Fuzzers",
+      "samples": 6062,
+      "caught_tp": 5343,
+      "missed_fn": 719,
+      "detection_rate_pct": 88.14
+    },
+    {
+      "category": "Generic",
+      "samples": 18871,
+      "caught_tp": 18870,
+      "missed_fn": 1,
+      "detection_rate_pct": 99.99
+    },
+    {
+      "category": "Normal",
+      "samples": 37000,
+      "true_negatives": 26591,
+      "false_positives": 10409,
+      "false_alarm_rate_pct": 28.13
+    },
+    {
+      "category": "Reconnaissance",
+      "samples": 3496,
+      "caught_tp": 3494,
+      "missed_fn": 2,
+      "detection_rate_pct": 99.94
+    },
+    {
+      "category": "Shellcode",
+      "samples": 378,
+      "caught_tp": 374,
+      "missed_fn": 4,
+      "detection_rate_pct": 98.94
+    },
+    {
+      "category": "Worms",
+      "samples": 44,
+      "caught_tp": 44,
+      "missed_fn": 0,
+      "detection_rate_pct": 100.0
+    }
+  ]
+}

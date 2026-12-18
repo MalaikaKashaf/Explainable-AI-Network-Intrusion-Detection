@@ -1,0 +1,46 @@
+{
+  "source": "artifacts\\results\\shap_logistic_regression.joblib",
+  "available": true,
+  "top_features": [
+    {
+      "feature": "feature_7",
+      "mean_abs_shap": 11.88243
+    },
+    {
+      "feature": "feature_16",
+      "mean_abs_shap": 6.54754
+    },
+    {
+      "feature": "feature_9",
+      "mean_abs_shap": 4.73713
+    },
+    {
+      "feature": "feature_19",
+      "mean_abs_shap": 4.57545
+    },
+    {
+      "feature": "feature_152",
+      "mean_abs_shap": 2.63298
+    },
+    {
+      "feature": "feature_158",
+      "mean_abs_shap": 2.18103
+    },
+    {
+      "feature": "feature_24",
+      "mean_abs_shap": 1.84581
+    },
+    {
+      "feature": "feature_172",
+      "mean_abs_shap": 1.71341
+    },
+    {
+      "feature": "feature_6",
+      "mean_abs_shap": 1.47416
+    },
+    {
+      "feature": "feature_188",
+      "mean_abs_shap": 1.42574
+    }
+  ]
+}

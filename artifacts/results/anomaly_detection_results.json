@@ -1,0 +1,26 @@
+{
+  "model": "IsolationForest (Benign-Only)",
+  "train_benign_samples": 56000,
+  "test_samples": 82332,
+  "contamination": 0.05,
+  "random_state": 42,
+  "train_time_sec": 1.8716,
+  "infer_time_sec": 3.016,
+  "benign_false_positive_rate": 0.06064864864864865,
+  "known_or_all_attack_anomaly_recall": 0.27744198358775257,
+  "precision_vs_binary_label": 0.8485932123338507,
+  "recall_vs_binary_label": 0.27744198358775257,
+  "f1_vs_binary_label": 0.41816700746429936,
+  "withheld_categories_evaluated": {
+    "Worms": {
+      "count": 44,
+      "anomaly_detection_recall": 0.11363636363636363,
+      "mean_anomaly_score": -0.059078593215658
+    },
+    "Shellcode": {
+      "count": 378,
+      "anomaly_detection_recall": 0.0,
+      "mean_anomaly_score": -0.09455670716920982
+    }
+  }
+}
