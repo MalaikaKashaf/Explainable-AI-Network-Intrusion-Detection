@@ -443,3 +443,21 @@ c1.metric("ET Fuzzers @ 0.50", "88.68%", "FPR 0.2874")
 c2.metric("ET Fuzzers @ 0.42", "94.72%", "+6.04% recall | FPR 0.3410")
 c3.metric("MLP Fuzzers @ 0.50", "81.82%", "1,102/6,062 FN")
 c4.metric("Missed Median Prob", "0.4250", "rate, ct_state_ttl, dttl")
+
+# /* ATTACK_CATEGORY_BREAKDOWN_SECTION */
+with st.expander("Attack Category Breakdown (UNSW-NB15 Test Set)", expanded=True):
+    import json as _json
+    import pandas as _pd
+    from pathlib import Path as _Path
+
+    _cat_file = _Path("artifacts/results/attack_category_breakdown.json")
+    if _cat_file.exists():
+        _cat_data = _json.loads(_cat_file.read_text(encoding="utf-8"))
+        _rows = _cat_data.get("categories", [])
+        if _rows:
+            _df_cat = _pd.DataFrame(_rows)
+            st.caption(f"Total test samples: {_cat_data.get('total_test_samples', len(_df_cat))}")
+            st.dataframe(_df_cat, use_container_width=True, hide_index=True)
+    else:
+        st.info("Run category breakdown script to generate artifacts/results/attack_category_breakdown.json.")
+
