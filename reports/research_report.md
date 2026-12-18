@@ -211,6 +211,11 @@ Modern network traffic contains evolving attack behaviors alongside class imbala
 }
 `
 
+## 6b. Test Set Attack Category Breakdown Summary
+
+- **Source Artifact:** rtifacts/results/attack_category_breakdown.json (82332 total test records).
+- **Dominant Classes:** Normal (37,000), Generic (18,871), Exploits (11,132), Fuzzers (6,062), DoS (4,089), and Reconnaissance (3,496) form the bulk of test records.
+- **Rare / Withheld Candidates:** Analysis (677), Backdoor (583), Shellcode (378), and Worms (44) represent low-volume classes useful for evaluating rare/unseen attack sensitivity.
 ## 7. Limitations & Future Work
 - Evaluated on pre-recorded UNSW-NB15 features rather than live network packets.
 - Large artifacts (extra_trees.joblib, X_train.npy, X_test.npy) exceed standard 100 MB Git limits locally and require careful handling for cloud deployment.

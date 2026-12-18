@@ -48,3 +48,16 @@ def test_streamlit_app_compiles():
     app_path = Path("app/streamlit_app.py")
     assert app_path.exists()
     py_compile.compile(str(app_path), doraise=True)
+
+def test_attack_category_breakdown_artifact():
+    cat_path = Path("artifacts/results/attack_category_breakdown.json")
+    assert cat_path.exists(), "Missing artifacts/results/attack_category_breakdown.json"
+    payload = json.loads(cat_path.read_text(encoding="utf-8"))
+    assert isinstance(payload, dict)
+    assert payload.get("total_test_samples", 0) > 0
+    cats = payload.get("categories", [])
+    assert isinstance(cats, list) and len(cats) == 10
+    required_keys = {"category", "samples", "share_pct"}
+    for item in cats:
+        assert required_keys.issubset(item.keys())
+        assert item["samples"] >= 0
