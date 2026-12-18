@@ -61,3 +61,13 @@ def test_attack_category_breakdown_artifact():
     for item in cats:
         assert required_keys.issubset(item.keys())
         assert item["samples"] >= 0
+
+def test_supervised_and_shap_summary_artifacts():
+    sup_path = Path("artifacts/results/supervised_category_metrics.json")
+    shap_path = Path("artifacts/results/shap_comparison_summary.json")
+    assert sup_path.exists(), "Missing supervised_category_metrics.json"
+    assert shap_path.exists(), "Missing shap_comparison_summary.json"
+    sup_data = json.loads(sup_path.read_text(encoding="utf-8"))
+    shap_data = json.loads(shap_path.read_text(encoding="utf-8"))
+    assert isinstance(sup_data, dict) and len(sup_data) > 0
+    assert isinstance(shap_data, dict) and shap_data.get("available") is True

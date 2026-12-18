@@ -216,6 +216,11 @@ Modern network traffic contains evolving attack behaviors alongside class imbala
 - **Source Artifact:** rtifacts/results/attack_category_breakdown.json (82332 total test records).
 - **Dominant Classes:** Normal (37,000), Generic (18,871), Exploits (11,132), Fuzzers (6,062), DoS (4,089), and Reconnaissance (3,496) form the bulk of test records.
 - **Rare / Withheld Candidates:** Analysis (677), Backdoor (583), Shellcode (378), and Worms (44) represent low-volume classes useful for evaluating rare/unseen attack sensitivity.
+## 6c. Attack-Wise Detection vs. Missed Attacks & SHAP Summary
+
+- **High Recall Across Most Attack Categories:** Supervised evaluation across UNSW-NB15 test categories shows strong recall on Generic (99.99%), Reconnaissance (99.94%), DoS (99.93%), Exploits (99.56%), Shellcode (98.94%), and Backdoor / Worms (100.0%).
+- **Detection vs. False Alarm Trade-Off:** Fuzzers has 719 missed records (88.14% recall), while Normal traffic has 10,409 false alarms (28.13%), illustrating how alert thresholds balance missed attacks against false positives.
+- **Top SHAP Attribution Features:** Mean absolute SHAP values highlight eature_7 (11.88243), eature_16 (6.54754), eature_9 (4.73713), and eature_19 (4.57545) as top model-influencing features (reflecting feature association/attribution rather than direct network causation).
 ## 7. Limitations & Future Work
 - Evaluated on pre-recorded UNSW-NB15 features rather than live network packets.
 - Large artifacts (extra_trees.joblib, X_train.npy, X_test.npy) exceed standard 100 MB Git limits locally and require careful handling for cloud deployment.

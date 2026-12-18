@@ -461,3 +461,33 @@ with st.expander("Attack Category Breakdown (UNSW-NB15 Test Set)", expanded=True
     else:
         st.info("Run category breakdown script to generate artifacts/results/attack_category_breakdown.json.")
 
+# /* DETECTION_TRADEOFF_SHAP_SECTION */
+with st.expander("Attack Catch Rate, False Alarms & Top SHAP Summary", expanded=False):
+    import json as _json
+    from pathlib import Path as _Path
+
+    _sup_file = _Path("artifacts/results/supervised_category_metrics.json")
+    _shap_file = _Path("artifacts/results/shap_comparison_summary.json")
+
+    if _sup_file.exists():
+        _sup = _json.loads(_sup_file.read_text(encoding="utf-8"))
+        _et_rows = _sup.get("extra_trees", [])
+        if _et_rows:
+            st.markdown("**Key Category Insights (Attack Catch vs. False Alarms):**")
+            for _r in _et_rows:
+                _cat = _r.get("category")
+                if _cat == "Normal":
+                    st.write(f"- **Normal:** {_r.get('false_positives')} false alarms out of {_r.get('samples')} ({_r.get('false_alarm_rate_pct')}%).")
+                elif _cat in {"Fuzzers", "Exploits", "Generic", "Worms"}:
+                    st.write(
+                        f"- **{_cat}:** {_r.get('caught_tp')} caught, {_r.get('missed_fn')} missed "
+                        f"({_r.get('detection_rate_pct')}% recall out of {_r.get('samples')})."
+                    )
+
+    if _shap_file.exists():
+        _sh = _json.loads(_shap_file.read_text(encoding="utf-8"))
+        _top = _sh.get("top_features", [])[:5]
+        if _top:
+            st.markdown("**Top Mean |SHAP| Features (Association, Not Causation):**")
+            st.write(", ".join([f"{t['feature']} ({t['mean_abs_shap']})" for t in _top]))
+
